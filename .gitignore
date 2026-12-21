@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local data and secrets (created on first run)
+backend/tickets.db
+backend/tickets.db-journal
+backend/.secret_key
+.env
+
+# Maven build output
+reasoner/target/
+
+# Editors, OS and backups
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.bak

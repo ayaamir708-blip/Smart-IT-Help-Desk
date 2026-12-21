@@ -1,0 +1,893 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/smart-it-help-desk#"
+     xml:base="http://www.semanticweb.org/smart-it-help-desk"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/smart-it-help-desk">
+        <rdfs:comment>Starter ontology for classifying university IT support tickets and inferring the responsible support department.</rdfs:comment>
+        <rdfs:label>Smart IT Help Desk for University</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#assignedTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#assignedTo">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Department"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#hasIssueType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#hasIssueType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#reportedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#reportedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Student"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#resolvedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#resolvedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+        <rdfs:comment>The solutions known to fix this issue, in the order of their stepOrder.</rdfs:comment>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#suggestsSolution -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#suggestsSolution">
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/smart-it-help-desk#hasIssueType"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/smart-it-help-desk#resolvedBy"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment>Inferred: a ticket suggests every solution that resolves its issue (hasIssueType o resolvedBy).</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#priorityLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#priorityLevel">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ticketDescription -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#solutionStep">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The instruction the student follows for this solution.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#stepOrder -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#stepOrder">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Where this step comes in the list of steps (lower first).</rdfs:comment>
+    </owl:DatatypeProperty>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ticketDescription -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-it-help-desk#ticketDescription">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#AccountIssue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#AccountIssue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#AccountSolution -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#AccountSolution">
+        <rdfs:label>Account troubleshooting</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#AccountTicket -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#AccountTicket">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#hasIssueType"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountIssue"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#suggestsSolution"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountSolution"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#assignedTo"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountSupportTeam"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Department -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#Department"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#HardwareIssue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#HardwareIssue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#HardwareSolution -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#HardwareSolution">
+        <rdfs:label>Hardware troubleshooting</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#HardwareTicket -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#HardwareTicket">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#hasIssueType"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareIssue"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#suggestsSolution"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareSolution"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#assignedTo"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareTeam"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Issue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#NetworkIssue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#NetworkIssue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#NetworkSolution -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#NetworkSolution">
+        <rdfs:label>Network troubleshooting</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#NetworkTicket -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#NetworkTicket">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#hasIssueType"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkIssue"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#suggestsSolution"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkSolution"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#assignedTo"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkTeam"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#PlatformSolution -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#PlatformSolution">
+        <rdfs:label>University platform troubleshooting</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#PlatformTicket -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#PlatformTicket">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#hasIssueType"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#UniversityPlatformIssue"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#suggestsSolution"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#PlatformSolution"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#assignedTo"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/smart-it-help-desk#PlatformSupportTeam"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#SoftwareIssue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#SoftwareIssue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#SoftwareSolution -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#SoftwareSolution">
+        <rdfs:label>Software troubleshooting</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#SoftwareTicket -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#SoftwareTicket">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#hasIssueType"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareIssue"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#suggestsSolution"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareSolution"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/smart-it-help-desk#assignedTo"/>
+                <owl:hasValue rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareTeam"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Solution -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#Solution"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Student -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#Student"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#SupportTicket -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#UniversityPlatformIssue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-it-help-desk#UniversityPlatformIssue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Issue"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#AccountLocked -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#AccountLocked">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#WaitAndRetrySignIn"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#RequestPasswordReset"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactAccountSupport"/>
+        <rdfs:comment>The account is locked after several failed sign-ins.</rdfs:comment>
+        <rdfs:label>Account is locked</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#AccountSupportTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#AccountSupportTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Department"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Ahmed -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Ahmed">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Student"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ApplicationCrashing -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ApplicationCrashing">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#RestartApplication"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#UpdateApplication"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactSoftwareTeam"/>
+        <rdfs:comment>An application closes unexpectedly.</rdfs:comment>
+        <rdfs:label>Application keeps crashing</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#BrokenKeyboard -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#BrokenKeyboard">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckDeviceConnections"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#RestartDevice"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactHardwareTeam"/>
+        <rdfs:comment>Keys or clicks do nothing.</rdfs:comment>
+        <rdfs:label>Keyboard does not respond</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#CannotUploadAssignment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#CannotUploadAssignment">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#UniversityPlatformIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckFileFormat"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#RetrySubmission"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactPlatformSupport"/>
+        <rdfs:comment>The upload to the learning platform fails or never finishes.</rdfs:comment>
+        <rdfs:label>Cannot upload an assignment</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#CheckCampusSignIn -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#CheckCampusSignIn">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkSolution"/>
+        <rdfs:label>Complete the campus sign-in page</rdfs:label>
+        <solutionStep>Open any web page and finish the campus sign-in page if it appears. Turn off any VPN or proxy.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#CheckDeviceConnections -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#CheckDeviceConnections">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareSolution"/>
+        <rdfs:label>Check the device connections</rdfs:label>
+        <solutionStep>Reconnect the cables and devices firmly, and try another USB port.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#CheckFileFormat -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#CheckFileFormat">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#PlatformSolution"/>
+        <rdfs:label>Check the file format</rdfs:label>
+        <solutionStep>Check the allowed file type and size for the assignment, and rename the file with letters and numbers only.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#CheckNetworkAdapter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#CheckNetworkAdapter">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkSolution"/>
+        <rdfs:label>Check the network adapter</rdfs:label>
+        <solutionStep>Turn the network adapter off and on again, or update its driver from Device Manager.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#CheckPowerSupply -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#CheckPowerSupply">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareSolution"/>
+        <rdfs:label>Check the power supply</rdfs:label>
+        <solutionStep>Charge the device for 15 minutes with its original charger, then hold the power button for 10 seconds.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#CheckSystemRequirements -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#CheckSystemRequirements">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareSolution"/>
+        <rdfs:label>Check the system requirements</rdfs:label>
+        <solutionStep>Check the free disk space and that the installer matches your operating system.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ComputerWillNotStart -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ComputerWillNotStart">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckPowerSupply"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckDeviceConnections"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactHardwareTeam"/>
+        <rdfs:comment>The laptop or computer does not turn on.</rdfs:comment>
+        <rdfs:label>Computer will not start</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ContactAccountSupport -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ContactAccountSupport">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountSolution"/>
+        <rdfs:label>Escalate to Account Support</rdfs:label>
+        <solutionStep>If you still cannot sign in, Account Support verifies your identity and unlocks the account.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ContactHardwareTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ContactHardwareTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareSolution"/>
+        <rdfs:label>Escalate to the Hardware Team</rdfs:label>
+        <solutionStep>If the device still does not work, the Hardware Team follows up on this ticket.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ContactNetworkTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ContactNetworkTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkSolution"/>
+        <rdfs:label>Escalate to the Network Team</rdfs:label>
+        <solutionStep>If the connection still fails, the Network Team follows up on this ticket.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ContactPlatformSupport -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ContactPlatformSupport">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#PlatformSolution"/>
+        <rdfs:label>Escalate to Platform Support</rdfs:label>
+        <solutionStep>If it still fails, Platform Support follows up with the course details.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ContactSoftwareTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ContactSoftwareTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareSolution"/>
+        <rdfs:label>Escalate to the Software Team</rdfs:label>
+        <solutionStep>If the problem continues, the Software Team follows up on this ticket.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ForgottenPassword -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ForgottenPassword">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#RequestPasswordReset"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactAccountSupport"/>
+        <rdfs:comment>The student cannot remember the university account password.</rdfs:comment>
+        <rdfs:label>Forgotten password</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#GradesNotVisible -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#GradesNotVisible">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#UniversityPlatformIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SignInToPortalAgain"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactPlatformSupport"/>
+        <rdfs:comment>A course on the portal shows no grade.</rdfs:comment>
+        <rdfs:label>Grades are not visible</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#HardwareTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#HardwareTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Department"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#InternetDisconnected -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#InternetDisconnected">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckCampusSignIn"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckNetworkAdapter"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactNetworkTeam"/>
+        <rdfs:comment>The Wi-Fi shows a connection, but web pages do not load.</rdfs:comment>
+        <rdfs:label>Connected but no internet</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Mona -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Mona">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Student"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#NetworkTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#NetworkTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Department"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Omar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Omar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Student"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#PlatformSupportTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#PlatformSupportTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Department"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#ReconnectToWiFi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#ReconnectToWiFi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkSolution"/>
+        <rdfs:label>Reconnect to the Wi-Fi</rdfs:label>
+        <solutionStep>Forget the university Wi-Fi network on your device, then connect again and sign in with your university account.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#RequestPasswordReset -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#RequestPasswordReset">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountSolution"/>
+        <rdfs:label>Reset the password</rdfs:label>
+        <solutionStep>Use the Forgot password link on the university sign-in page and follow the recovery email.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#RestartApplication -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#RestartApplication">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareSolution"/>
+        <rdfs:label>Restart the application</rdfs:label>
+        <solutionStep>Save your work, close the application completely and open it again.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#RestartDevice -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#RestartDevice">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#HardwareSolution"/>
+        <rdfs:label>Restart the device</rdfs:label>
+        <solutionStep>Restart the computer and test the device again.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#RetrySubmission -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#RetrySubmission">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#PlatformSolution"/>
+        <rdfs:label>Submit again</rdfs:label>
+        <solutionStep>Try again from another browser, or after clearing the browser cache.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Sara -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Sara">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Student"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#SignInToPortalAgain -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#SignInToPortalAgain">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#PlatformSolution"/>
+        <rdfs:label>Sign in to the portal again</rdfs:label>
+        <solutionStep>Sign out of the university portal, sign in again and reopen the course page.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#SoftwareInstallationFailure -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#SoftwareInstallationFailure">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckSystemRequirements"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#UpdateApplication"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactSoftwareTeam"/>
+        <rdfs:comment>The installation fails or stops with an error.</rdfs:comment>
+        <rdfs:label>Software will not install</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#SoftwareTeam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#SoftwareTeam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Department"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Ticket001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Ticket001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <hasIssueType rdf:resource="http://www.semanticweb.org/smart-it-help-desk#WiFiFailure"/>
+        <reportedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Ahmed"/>
+        <priorityLevel>Medium</priorityLevel>
+        <ticketDescription>Student cannot connect to university Wi-Fi.</ticketDescription>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Ticket002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Ticket002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <hasIssueType rdf:resource="http://www.semanticweb.org/smart-it-help-desk#BrokenKeyboard"/>
+        <reportedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Mona"/>
+        <priorityLevel>Low</priorityLevel>
+        <ticketDescription>Keyboard does not respond.</ticketDescription>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Ticket003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Ticket003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <hasIssueType rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ApplicationCrashing"/>
+        <reportedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Omar"/>
+        <priorityLevel>Medium</priorityLevel>
+        <ticketDescription>University application closes unexpectedly.</ticketDescription>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Ticket004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Ticket004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <hasIssueType rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ForgottenPassword"/>
+        <reportedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Sara"/>
+        <priorityLevel>Low</priorityLevel>
+        <ticketDescription>Student forgot university account password.</ticketDescription>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Ticket005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Ticket005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SupportTicket"/>
+        <hasIssueType rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CannotUploadAssignment"/>
+        <reportedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Youssef"/>
+        <priorityLevel>High</priorityLevel>
+        <ticketDescription>Student cannot upload an assignment to the LMS.</ticketDescription>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#UpdateApplication -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#UpdateApplication">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#SoftwareSolution"/>
+        <rdfs:label>Update the application</rdfs:label>
+        <solutionStep>Install the latest version of the application and any pending system updates.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#WaitAndRetrySignIn -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#WaitAndRetrySignIn">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#AccountSolution"/>
+        <rdfs:label>Wait, then sign in again</rdfs:label>
+        <solutionStep>Wait 15 minutes, check Caps Lock and the keyboard language, then sign in again.</solutionStep>
+        <stepOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stepOrder>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#WiFiFailure -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#WiFiFailure">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#NetworkIssue"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ReconnectToWiFi"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#CheckNetworkAdapter"/>
+        <resolvedBy rdf:resource="http://www.semanticweb.org/smart-it-help-desk#ContactNetworkTeam"/>
+        <rdfs:comment>The device cannot connect to the university Wi-Fi, or the connection keeps dropping.</rdfs:comment>
+        <rdfs:label>Wi-Fi keeps failing</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.semanticweb.org/smart-it-help-desk#Youssef -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-it-help-desk#Youssef">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-it-help-desk#Student"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

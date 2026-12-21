@@ -1,0 +1,18 @@
+flowchart LR
+  U[Student / Admin<br/>Browser SPA] -->|REST + session| F[Flask API]
+  F --> DB[(SQLite<br/>tickets, users)]
+  F -->|selected issue type| R[ReasonerBridge<br/>OWL + HermiT]
+  F -->|ticket text| C
+  subgraph C[Cognitive layer - Python / NumPy]
+    T[Tokenizer + TF-IDF<br/>attention] --> NB[Naive Bayes<br/>from scratch]
+    T --> KNN[kNN cosine / euclidean<br/>from scratch]
+    NB --> E[Ensemble + confidence]
+    KNN --> E
+    E --> G[BFS / DFS over<br/>troubleshooting graph]
+    E --> M[ACT-R memory<br/>article recall]
+    E --> D[Expected-utility<br/>decision]
+  end
+  DS[(tickets_dataset.csv<br/>312 tickets)] --> C
+  C -->|probabilities, math, paths, activations| X[Explanation JSON]
+  X --> U
+  R -->|category, team, solution| F
