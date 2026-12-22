@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nouranelfeky33-a11y/Smart-IT-Help-Desk/actions/workflows/tests.yml"><img src="https://github.com/nouranelfeky33-a11y/Smart-IT-Help-Desk/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/ayaamir708-blip/Smart-IT-Help-Desk/actions/workflows/tests.yml"><img src="https://github.com/ayaamir708-blip/Smart-IT-Help-Desk/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <img src="https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white" alt="Flask">
   <img src="https://img.shields.io/badge/Java-OWL_API_+_HermiT-ED8B00?logo=openjdk&logoColor=white" alt="Java with OWL API and HermiT">
@@ -84,7 +84,7 @@ Java and Maven run the HermiT reasoner. The first ticket needs an internet conne
 ### 1. Get the code
 
 ```bash
-git clone https://github.com/nouranelfeky33-a11y/Smart-IT-Help-Desk.git
+git clone https://github.com/ayaamir708-blip/Smart-IT-Help-Desk.git
 cd Smart-IT-Help-Desk
 ```
 
@@ -195,7 +195,7 @@ The full technical report and the presentation are in [`docs/`](docs/).
 python -m pytest -q tests     # 15 tests for the cognitive layer
 ```
 
-They run on every push in [GitHub Actions](https://github.com/nouranelfeky33-a11y/Smart-IT-Help-Desk/actions/workflows/tests.yml).
+They run on every push in [GitHub Actions](https://github.com/ayaamir708-blip/Smart-IT-Help-Desk/actions/workflows/tests.yml).
 
 ## API
 
